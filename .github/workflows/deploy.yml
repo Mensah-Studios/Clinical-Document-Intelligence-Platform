@@ -1,0 +1,12 @@
+name: Deploy to Server
+run-name: Deploy
+
+env:
+  - AWS_ACCESS_KEY: "{{secrets.AWS_ACCESS_KEY}}"
+  - AWS_SECRET_ACESSS_KEY: "{{secrets.AWS_SECRET_ACESSS_KEY}}"
+  - AWS_ACCOUNT_ID: "{{secrets.AWS_ACCOUNT_ID}}"
+  - SERVER_USERNAME: "{secrets.SERVER_USERNAME}"
+  - SERVER_HOST: "{secrets.SERVER_HOST}"
+  - SERVER_KEY: "{secrets.SERVER_KEY}"
+  - DOCKER_USERNAME: "{{secrets.DOCKER_USERNAME}}"
+  - DOCKER_TOKEN: "{{secrets.DOCKER_TOKEN}}"

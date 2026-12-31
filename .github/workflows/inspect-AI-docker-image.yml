@@ -1,0 +1,32 @@
+name: Inspect AI Docker Image
+
+on:
+  pull_request:
+    branches:
+      - "*"
+
+jobs:
+  changes:
+    name: Check for Changes
+    runs-on: ubuntu-latest
+    outputs:
+      user_interface: ${{ steps.filter.outputs.user_interface }}
+      api: ${{ steps.filter.outputs.api }}
+      ai: ${{ steps.filter.outputs.ai }}
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect Changes
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            user_interface:
+              - 'user_interface/**'
+            api:
+              - 'api/**'
+            ai:
+              - 'ai/**'

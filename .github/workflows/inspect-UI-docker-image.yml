@@ -1,0 +1,46 @@
+name: Inspect UI Docker Image
+
+on:
+  pull_request:
+    branches:
+      - "!release/feature-*"
+
+jobs:
+  changes:
+    name: Check for Changes
+    runs-on: ubuntu-latest
+    outputs:
+      user_interface: ${{ steps.filter.outputs.user_interface }}
+      api: ${{ steps.filter.outputs.api }}
+      ai: ${{ steps.filter.outputs.ai }}
+    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect Changes
+        uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            user_interface:
+              - 'user_interface/**'
+
+    lint_dockerfile:
+      if: needs.changes.outputs.user_interface == 'true'
+
+      name: Lint Dockerfile
+      runs-on: ubuntu-latest
+      needs: changes
+      uses: hadolint/hadolint-action@v3.1.0
+      with:
+        dockerfile: user_interface/Dockerfile
+
+    build_and_scan_docker_image:
+      if: needs.changes.outputs.user_interface == 'true'
+
+      name: Build and Scan Docker Image
+      needs: [changes, lint_dockerfile]
+      runs-on: ubuntu-latest
+      uses

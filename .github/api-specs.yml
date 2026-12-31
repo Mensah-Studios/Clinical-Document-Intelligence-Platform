@@ -1,9 +1,0 @@
-name: "API Layer Specs"
-run-name: "Run Linter and Specs for API"
-
-on:
-  pull_request:
-    branches:
-      - "*"
-
-jobs:
