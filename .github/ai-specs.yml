@@ -1,9 +1,0 @@
-name: "AI Layer Specs"
-run-name: "Run Linter and Specs for RAG pipeline"
-
-on:
-  pull_request:
-    branches:
-      - "*"
-
-jobs:

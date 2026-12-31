@@ -1,0 +1,61 @@
+name: "API Layer Specs"
+run-name: "Run Linter and Specs for API"
+
+on:
+  pull_request:
+    branches:
+      - "*"
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check_for_changes:
+    name: Check for changes
+    runs-on: ubuntu-latest
+
+    outputs:
+      has_changes: ${{ steps.filter.outputs.api }}
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check for code changes
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          filters: |
+            api:
+              - 'api/*'
+
+  run_lint_specs_and_coverage:
+    name: Run Linter, Specs and Coverage checks
+    runs-on: ubuntu-latest
+    needs: check_for_changes
+    if: needs.check_for_changes.outputs.has_changes == 'true'
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version-file: "api/.python-version"
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          version: latest-known
+          require-checksum: true
+
+      - name: Install Packages
+        run: cd api && uv sync
+      
+      - name: Run Linter
+        run: cd api && uv run ruff check --statistics
+
+      - name: Run Specs & Coverage
+        run: cd api && uv run pytest --cov=. --cov-fail-under=70 --no-cov-on-fail
