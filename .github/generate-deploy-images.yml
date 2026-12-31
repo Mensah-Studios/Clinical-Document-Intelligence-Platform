@@ -1,0 +1,9 @@
+name: "Generate Images"
+run-name: "Generate & Push Docker Images to Repo"
+
+env:
+  - AWS_ACCESS_KEY: "{{secrets.AWS_ACCESS_KEY}}"
+  - AWS_SECRET_ACESSS_KEY: "{{secrets.AWS_SECRET_ACESSS_KEY}}"
+  - DOCKER_USERNAME: "{{secrets.DOCKER_USERNAME}}"
+  - DOCKER_TOKEN: "{{secrets.DOCKER_TOKEN}}"
+  - AWS_ACCOUNT_ID: "{{secrets.AWS_ACCOUNT_ID}}"
