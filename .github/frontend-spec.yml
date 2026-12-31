@@ -1,0 +1,9 @@
+name: "Frontend Specs"
+run-name: "Run Linter and Specs for UI"
+
+on:
+  pull_request:
+    branches:
+      - "*"
+
+jobs:
